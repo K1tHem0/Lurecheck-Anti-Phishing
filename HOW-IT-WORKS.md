@@ -10,6 +10,10 @@ Read this with the code open. The aim is that you could explain every part in an
 | `public/detector.js` | The rules and the score |
 | `public/app.js` | Connects the page to everything else |
 | `public/ai.js` | Asks the server for the AI opinion |
+| `public/scene.js` | Moves the sea, the hook and the anglerfish |
+| `public/ascii.js` | Draws grids of characters, quickly |
+| `public/art.js` | The pictures, already turned into characters |
+| `src/worker.js` | Runs on Cloudflare and passes AI requests to `functions/api/analyze.js` |
 | `public/ai-shared.js` | Instructions for the AI, and checks on its answer |
 | `functions/api/analyze.js` | Runs on Cloudflare and talks to the AI |
 | `test/detector.test.js` | Checks that it all still works |

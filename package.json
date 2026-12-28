@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/detector.test.js",
-    "dev": "npx wrangler pages dev",
-    "deploy": "npx wrangler pages deploy"
+    "dev": "npx wrangler dev",
+    "deploy": "npx wrangler deploy"
   }
 }

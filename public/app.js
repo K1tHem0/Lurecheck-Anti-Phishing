@@ -23,36 +23,15 @@ const VERDICTS = {
 
 let current = null; // { text, sender, result }
 let asking = 0;     // goes up each time, so a slow AI answer to an old message is ignored
-let frame = 0;
 
-// ---------- the gauge ----------
-
-let depth = 0;
-function sinkTo(target) {
-  cancelAnimationFrame(frame);
-  const from = depth;
-  const start = performance.now();
-  const draw = value => {
-    depth = value;
-    const y = 66 + value * 2.95; // the hook tip crosses into each zone at 25 and 60
-    $('hook').setAttribute('transform', `translate(0 ${y})`);
-    $('line').setAttribute('y2', y - 4);
-  };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return draw(target);
-  const step = now => {
-    const t = Math.min(1, Math.max(0, (now - start) / 700));
-    draw(from + (target - from) * (1 - (1 - t) ** 3));
-    if (t < 1) frame = requestAnimationFrame(step);
-  };
-  frame = requestAnimationFrame(step);
-}
+// ---------- the score ----------
 
 function showScore(score) {
   const [title, advice] = VERDICTS[levelFor(score)];
   $('score').textContent = score;
   $('verdict').textContent = title;
   $('advice').textContent = advice;
-  sinkTo(score);
+  $('sea').dataset.score = score; // scene.js watches this and moves the hook
 }
 
 // ---------- the highlighted message ----------

@@ -5,15 +5,13 @@
 <title>Lurecheck</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Paste a suspicious email or text. See what looks wrong and why.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
-<header class="band">
+<header>
   <h1>Lurecheck</h1>
+  <canvas id="title" aria-hidden="true"></canvas>
   <p>Got a sketchy email or text? Paste it in and see what’s fishy.</p>
 </header>
 
@@ -38,15 +36,7 @@
   </div>
 
   <div class="gauge">
-    <svg viewBox="0 0 300 430" role="img" aria-labelledby="verdict">
-      <rect class="deep1" x="-600" y="196" width="1500" height="103"/>
-      <rect class="deep2" x="-600" y="299" width="1500" height="131"/>
-      <path class="wave" d="M-600 52q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
-      <g class="zones"><text x="18" y="84">Shallow</text><text x="18" y="226">Getting deep</text><text x="18" y="329">Deep water</text></g>
-      <line id="line" x1="214" x2="214" y1="58" y2="92"/>
-      <g class="float"><path class="red" d="M196 46a18 18 0 0 1 36 0z"/><path class="white" d="M196 46a18 18 0 0 0 36 0z"/><rect class="red" x="211" y="14" width="6" height="16" rx="3"/></g>
-      <g id="hook"><circle cx="214" cy="0" r="5"/><path d="M214 5v34a17 17 0 0 1-34 0v-7m0 0l-7 11m7-11l8 9"/></g>
-    </svg>
+    <canvas id="sea" role="img" aria-labelledby="verdict"></canvas>
     <div class="reading" aria-live="polite">
       <strong id="score"></strong>
       <h2 id="verdict"></h2>
@@ -96,6 +86,7 @@
 </section>
 </main>
 
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
+<script type="module" src="scene.js"></script>
 </body>
 </html>
