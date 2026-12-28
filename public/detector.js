@@ -27,6 +27,7 @@ export const BRANDS = [
   { name: 'Evri', words: ['evri'], domains: ['evri.com'] },
   { name: 'DPD', words: ['dpd'], domains: ['dpd.co.uk', 'dpd.com'] },
   { name: 'HMRC', words: ['hmrc'], domains: ['gov.uk'] },
+  { name: 'SAAS', words: ['saas-student','saas-funding','saas-login','saas-payment'], domains: ['saas.gov.uk'] },
   { name: 'DVLA', words: ['dvla'], domains: ['gov.uk'] },
   { name: 'GOV.UK', words: ['gov.uk', 'govuk', 'gov-uk'], domains: ['gov.uk'] },
   { name: 'TV Licensing', words: ['tvlicensing', 'tv licensing', 'tv-licensing'], domains: ['tvlicensing.co.uk'] },

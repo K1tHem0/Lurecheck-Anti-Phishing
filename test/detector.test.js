@@ -32,6 +32,8 @@ test('everyday messages stay low', () => {
 test('copied addresses are caught and real ones are not', () => {
   assert.equal(lookalike('www.roblox.com'), null);
   assert.equal(lookalike('rob1ox.com').name, 'Roblox');
+  assert.equal(lookalike('saas-funding.example').name, 'SAAS');
+  assert.equal(lookalike('best-saas.example'), null);
   assert.equal(lookalike('arnazon-orders.com').name, 'Amazon');
   assert.equal(lookalike('royalmail.com.parcel.example').name, 'Royal Mail');
   assert.equal(lookalike('usps-redelivery.example').name, 'USPS');
