@@ -1,0 +1,83 @@
+:root{color-scheme:light;--sky:#d3efe8;--shallow:#0f7c84;--mid:#0a4f5c;--floor:#06303b;--ink:#06262e;--paper:#fff;--red:#ff4a2f;--foam:#e9fbf6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--floor);color:var(--foam);font:17px/1.5 "Atkinson Hyperlegible",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,button,#score{font-family:"Familjen Grotesk","Trebuchet MS",sans-serif}
+h1,h2,h3,p{margin:0;text-wrap:pretty}
+h1{font-size:clamp(34px,5vw,48px);line-height:1.05}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1}
+h3{font-size:19px;line-height:1.25}
+[hidden]{display:none!important}
+.band{padding:clamp(24px,4vw,52px) max(16px,calc((100vw - 1160px)/2),4vw)}
+.small,small{font-size:15px}
+button{font-size:17px;font-weight:700;min-height:46px;padding:8px 20px;border:0;border-radius:23px;background:var(--red);color:#26060a;cursor:pointer}
+button:hover{background:#ff6d56}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+
+/* above the surface */
+header{background:var(--sky);color:var(--ink);padding-block:26px 30px!important}
+header p{font-size:19px;margin-top:6px}
+
+/* the checker */
+.water{background:var(--shallow);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding-block:0 0!important}
+.desk{padding-block:clamp(22px,3vw,40px)}
+.examples{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.examples span{margin-right:4px}
+.examples button,.plain{background:none;color:inherit;border:2px solid currentColor;font-size:15px;padding:6px 14px;min-height:44px}
+.examples button:hover{background:var(--mid)}
+.examples [aria-pressed=true],.examples [aria-pressed=true]:hover{background:var(--foam);color:var(--ink);border-color:var(--foam)}
+.paper{display:block;background:var(--paper);color:var(--ink);border-radius:6px;padding:clamp(18px,2.6vw,30px);box-shadow:8px 8px 0 #0a4f5c}
+.paper label{display:block;font-weight:700;margin-bottom:6px}
+.paper label small{font-weight:400}
+input,textarea{width:100%;font:inherit;color:inherit;background:#f1f8f7;border:2px solid #7fa6a8;border-radius:5px;padding:10px 12px;margin-bottom:18px}
+textarea{resize:vertical;display:block}
+::placeholder{color:#50696d;opacity:1}
+.plain:hover{background:#dcefec}
+#from{border-bottom:2px solid #c9dedc;padding-bottom:12px;margin-bottom:16px;overflow-wrap:anywhere}
+#copy{white-space:pre-wrap;overflow-wrap:anywhere;font-size:18px;line-height:1.75;margin-bottom:24px;outline:0}
+mark{background:#ffd3ca;color:inherit;border-bottom:3px solid var(--red);padding:2px 0}
+mark.on{background:var(--red)}
+sup{font:700 13px/1 "Familjen Grotesk",sans-serif;margin-left:2px}
+
+/* the hook sinks as the score rises */
+.gauge{display:grid;grid-template-rows:auto 1fr;background:#0d6e78;overflow:hidden}
+.gauge svg{display:block;width:100%;max-height:380px;overflow:visible}
+.deep1{fill:#0a5a66}.deep2{fill:#083f4b}
+.wave{fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round}
+.zones text{fill:var(--foam);font:16px "Atkinson Hyperlegible",Verdana,sans-serif}
+.red{fill:var(--red)}.white{fill:#fff}
+#line{stroke:#fff;stroke-width:2}
+#hook{fill:none;stroke:#fff;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.reading{position:relative;background:#083f4b;align-content:start;padding:0 24px 28px;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:center}
+#score{font-size:76px;line-height:1;font-variant-numeric:tabular-nums}
+#advice{grid-column:1/-1;margin-top:10px}
+
+.mid{background:var(--mid);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+#findings{list-style:none;margin:18px 0 0;padding:0}
+#findings li{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:2px 12px;padding:14px 0;border-top:1px solid #3f7d88}
+#findings i{font:700 17px/30px "Familjen Grotesk",sans-serif;text-align:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#26060a}
+#findings p{grid-column:2/-1}
+#findings b{font-weight:700;white-space:nowrap}
+.ai>*+*{margin-top:14px}
+#answer:not(:empty){background:var(--foam);color:var(--ink);border-radius:6px;padding:20px}
+#answer>*+*{margin-top:12px}
+#answer ul{padding-left:20px;margin-bottom:0}
+#answer li+li{margin-top:8px}
+#answer q{font-weight:700;overflow-wrap:anywhere}
+
+.floor{background:var(--floor)}
+.lead{margin-top:14px;font-size:19px;max-width:65ch}
+.places{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(28px,5vw,64px);margin:28px 0}
+dl{margin:12px 0 0}
+dt{font-weight:700;border-top:1px solid #2c5a66;padding-top:10px}
+dd{margin:0 0 10px;overflow-wrap:anywhere}
+.floor a{color:inherit;font-weight:700;text-underline-offset:3px}
+footer{margin-top:36px;font-size:15px;max-width:75ch;border-top:1px solid #2c5a66;padding-top:18px}
+
+@media(max-width:640px){
+  .water,.mid,.places{grid-template-columns:minmax(0,1fr)}
+  .water{gap:0}
+  .gauge{margin-inline:-16px}
+  .gauge svg{max-height:250px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

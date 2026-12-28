@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<title>Lurecheck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Paste a suspicious email or text. See what looks wrong and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Familjen+Grotesk:wght@600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="band">
+  <h1>Lurecheck</h1>
+  <p>Got a sketchy email or text? Paste it in and see what’s fishy.</p>
+</header>
+
+<main>
+<section class="band water" aria-label="Checker">
+  <div class="desk">
+    <div class="examples" role="group" aria-label="Made-up examples"><span>Try an example:</span></div>
+
+    <form id="form" class="paper">
+      <label for="sender">Who it’s from <small>(optional)</small></label>
+      <input id="sender" name="sender" maxlength="200" autocomplete="off" placeholder="Name <address@site.com>">
+      <label for="text">The message</label>
+      <textarea id="text" name="text" rows="9" maxlength="5000" spellcheck="false" placeholder="Paste the email or text here"></textarea>
+      <button type="submit">Check message</button>
+    </form>
+
+    <div id="marked" class="paper" hidden>
+      <p id="from"></p>
+      <div id="copy" tabindex="-1"></div>
+      <button type="button" id="edit" class="plain">Edit or check another</button>
+    </div>
+  </div>
+
+  <div class="gauge">
+    <svg viewBox="0 0 300 430" role="img" aria-labelledby="verdict">
+      <rect class="deep1" x="-600" y="196" width="1500" height="103"/>
+      <rect class="deep2" x="-600" y="299" width="1500" height="131"/>
+      <path class="wave" d="M-600 52q25-14 50 0t50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0 50 0"/>
+      <g class="zones"><text x="18" y="84">Shallow</text><text x="18" y="226">Getting deep</text><text x="18" y="329">Deep water</text></g>
+      <line id="line" x1="214" x2="214" y1="58" y2="92"/>
+      <g class="float"><path class="red" d="M196 46a18 18 0 0 1 36 0z"/><path class="white" d="M196 46a18 18 0 0 0 36 0z"/><rect class="red" x="211" y="14" width="6" height="16" rx="3"/></g>
+      <g id="hook"><circle cx="214" cy="0" r="5"/><path d="M214 5v34a17 17 0 0 1-34 0v-7m0 0l-7 11m7-11l8 9"/></g>
+    </svg>
+    <div class="reading" aria-live="polite">
+      <strong id="score"></strong>
+      <h2 id="verdict"></h2>
+      <p id="advice"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band mid">
+  <div>
+    <h2 id="found"></h2>
+    <ol id="findings"></ol>
+  </div>
+  <div class="ai">
+    <h2>Second opinion from AI</h2>
+    <p>The score so far comes from fixed rules. AI can catch tricks the rules miss.</p>
+    <button type="button" id="ask">Ask the AI</button>
+    <p id="note" class="small"></p>
+    <div id="answer" aria-live="polite"></div>
+  </div>
+</section>
+
+<section class="band floor">
+  <h2>If you think it’s a scam</h2>
+  <p class="lead">Don’t use its links. Find the company’s site or app yourself and check from there.</p>
+  <div class="places">
+    <section>
+      <h3>In the US</h3>
+      <dl>
+        <dt>Scam text</dt><dd>Forward it to <b>7726</b></dd>
+        <dt>Scam email</dt><dd>Forward it to <b>reportphishing@apwg.org</b></dd>
+        <dt>Any scam</dt><dd>Report it at <a href="https://reportfraud.ftc.gov">ReportFraud.ftc.gov</a></dd>
+        <dt>Shared your SSN?</dt><dd>Go to <a href="https://www.identitytheft.gov">IdentityTheft.gov</a></dd>
+      </dl>
+    </section>
+    <section>
+      <h3>In the UK</h3>
+      <dl>
+        <dt>Scam text</dt><dd>Forward it to <b>7726</b></dd>
+        <dt>Scam email</dt><dd>Forward it to <b>report@phishing.gov.uk</b></dd>
+        <dt>Lost money?</dt><dd>Report it at <a href="https://www.reportfraud.police.uk">reportfraud.police.uk</a>, or call the police on <b>101</b> in Scotland</dd>
+      </dl>
+    </section>
+  </div>
+  <p class="lead">Already clicked or paid? Call your bank on the number on your card, and change any password you typed.</p>
+  <footer>This tool can be wrong. A low score doesn’t prove a message is safe. The rules run in your browser, and nothing is sent anywhere unless you ask the AI. Made by k1them0.</footer>
+</section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

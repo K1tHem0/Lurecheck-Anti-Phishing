@@ -1,0 +1,11 @@
+{
+  "name": "lurecheck",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/detector.test.js",
+    "dev": "npx wrangler pages dev",
+    "deploy": "npx wrangler pages deploy"
+  }
+}
